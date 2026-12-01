@@ -25,14 +25,18 @@
 <section class="section cream">
   <div class="wrap">
 
-    <!-- Aktueller Speiseplan · Original-Aushang -->
-    <div class="week-block reveal">
+    <!-- Monats-Speiseplaene · Original-Aushang.
+         Neuer Plan: neuen week-block mit data-monat OBEN dazu, alten drinlassen.
+         Abgelaufene Monate blendet assets/speiseplan-monate.js am 1. automatisch aus. -->
+    <div data-speiseplan-modus="alle">
+    <div class="week-block reveal" data-monat="2026-12">
       <div class="week-label">
         <b>Speiseplan Dezember 2026</b><span class="line"></span><span class="chip">1:1 Original-Aushang</span>
       </div>
       <div class="photo reveal" style="border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line)">
         <img src="assets/bilder/speiseplan-dezember-2026.png" alt="Speiseplan Dezember 2026 der Schulküche Markersdorf mit allen 3 Wochen und allen Gerichten" loading="lazy" style="width:100%;display:block" />
       </div>
+    </div>
     </div>
 
     <!-- KiTa · Frühstück & Vesper (ergänzt den Mittags-Speiseplan, ersetzt ihn nicht) -->
@@ -109,10 +113,10 @@
       <h2>Speiseplan zum Mitnehmen.</h2>
       <p class="lead">Lade dir die Original-Vorlage als PDF herunter. Drucken, ankreuzen, in der Schulküche abgeben: zeigt 1:1 den Aushang.</p>
     </div>
-    <div class="dl-row reveal" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
-      <a class="btn btn-primary btn-lg" href="assets/speiseplan/2026-12-speiseplan-markersdorf.pdf" target="_blank" rel="noopener">
+    <div class="dl-row reveal" data-speiseplan-modus="alle" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+      <a class="btn btn-primary btn-lg" data-monat="2026-12" href="assets/speiseplan/2026-12-speiseplan-markersdorf.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5M6 2h9l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>
-        Speiseplan als PDF
+        Speiseplan Dezember als PDF
       </a>
       <a class="btn btn-ghost btn-lg" href="assets/speiseplan/2026-10-19-kita-fruehstueck-vesper.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5M6 2h9l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>
@@ -123,6 +127,7 @@
 </section>
 
 <script src="site.js"></script>
+<script src="assets/speiseplan-monate.js"></script>
 <script>
   window.SK_CHAT_CONFIG = {
     workerUrl: "https://schulkueche-chatbot.sven-lng19.workers.dev",

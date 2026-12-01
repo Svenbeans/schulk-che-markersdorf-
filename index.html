@@ -99,8 +99,11 @@
       <p class="lead">An manchen Tagen gibt es auch zwei Gerichte zur Auswahl. Den Plan zum Herunterladen und alle Details findest du auf der Speiseplan-Seite und jederzeit in der Eltern-App.</p>
     </div>
 
-    <div class="photo reveal" style="border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line);max-width:920px;margin:0 auto">
+    <!-- Teaser zeigt nur den laufenden Monat; neuen Monat als weiteres .photo mit data-monat dazu. -->
+    <div data-speiseplan-modus="aktuell">
+    <div class="photo reveal" data-monat="2026-12" style="border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line);max-width:920px;margin:0 auto">
       <img src="assets/bilder/speiseplan-dezember-2026.png" alt="Speiseplan Dezember 2026 der Schulküche Markersdorf" loading="lazy" style="width:100%;display:block" />
+    </div>
     </div>
 
     <div class="reveal d2" style="margin-top:42px;display:flex;justify-content:center">
@@ -189,6 +192,7 @@
 </section>
 
 <script src="site.js"></script>
+<script src="assets/speiseplan-monate.js"></script>
 <script>
   window.SK_CHAT_CONFIG = {
     workerUrl: "https://schulkueche-chatbot.sven-lng19.workers.dev",
