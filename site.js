@@ -43,12 +43,12 @@
     header.innerHTML =
       '<div class="wrap">' +
         '<a class="brand" href="index.html" aria-label="Schulküche Markersdorf — Startseite">' +
-          '<span class="brand-mark"><img src="assets/bilder/schulkueche-logo.png" alt=""></span>' +
+          '<span class="brand-mark"><img src="assets/bilder/schulkueche-logo.png" width="455" height="529" alt=""></span>' +
           '<span class="brand-name"><b>Schulküche Markersdorf</b><span>Frisch Regional Für Kinder</span></span>' +
         '</a>' +
         '<nav class="nav" aria-label="Hauptnavigation">' +
           NAV.map(function(n){
-            return '<a class="nav-link'+(n[0]===active?' active':'')+'" href="'+n[2]+'">'+n[1]+'</a>';
+            return '<a class="nav-link'+(n[0]===active?' active':'')+'" href="'+n[2]+'"'+(n[0]===active?' aria-current="page"':'')+'>'+n[1]+'</a>';
           }).join('') +
           '<a class="btn btn-primary nav-cta" href="'+APP_URL+'">'+svg('login')+'Eltern-App</a>' +
         '</nav>' +
@@ -62,22 +62,75 @@
     mm.innerHTML =
       '<button class="mm-close" aria-label="Menü schließen">'+svg('close')+'</button>' +
       NAV.map(function(n){
-        return '<a class="mm-link'+(n[0]===active?' active':'')+'" href="'+n[2]+'">'+n[1]+'</a>';
+        return '<a class="mm-link'+(n[0]===active?' active':'')+'" href="'+n[2]+'"'+(n[0]===active?' aria-current="page"':'')+'>'+n[1]+'</a>';
       }).join('') +
       '<a class="btn btn-primary btn-lg mm-cta" href="'+APP_URL+'">'+svg('login')+'Zur Eltern-App</a>';
     b.appendChild(mm);
 
     var burger = header.querySelector('.burger');
     var mmClose = mm.querySelector('.mm-close');
-    function setMenu(open){
+    mm.id = 'mobile-menu';
+    mm.setAttribute('role', 'dialog');
+    mm.setAttribute('aria-modal', 'true');
+    mm.setAttribute('aria-label', 'Menü');
+    mm.inert = true;                       // geschlossen: nicht fokussierbar
+    burger.setAttribute('aria-controls', 'mobile-menu');
+
+    /* Hintergrund (alles außer dem Menü) beim Öffnen inert schalten */
+    var inerted = [];
+    function setBackgroundInert(on){
+      if(on){
+        Array.prototype.forEach.call(b.children, function(el){
+          if(el === mm || el.tagName === 'SCRIPT' || el.inert) return;
+          el.inert = true; inerted.push(el);
+        });
+      } else {
+        inerted.forEach(function(el){ el.inert = false; });
+        inerted = [];
+      }
+    }
+    function focusables(){
+      return Array.prototype.filter.call(
+        mm.querySelectorAll('a[href], button:not([disabled])'),
+        function(el){ return el.offsetParent !== null; });
+    }
+    function setMenu(open, returnFocus){
+      if(open === mm.classList.contains('open')) return;
       mm.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
       b.style.overflow = open ? 'hidden' : '';
+      if(open){
+        mm.inert = false;
+        setBackgroundInert(true);
+        mmClose.focus();                   // Fokus ins Menü
+      } else {
+        setBackgroundInert(false);
+        mm.inert = true;
+        if(returnFocus) burger.focus();    // Fokus zurück auf den Knopf
+      }
     }
-    burger.addEventListener('click', function(){ setMenu(!mm.classList.contains('open')); });
-    mmClose.addEventListener('click', function(){ setMenu(false); });
-    mm.addEventListener('click', function(e){ if(e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape') setMenu(false); });
+    burger.addEventListener('click', function(){ setMenu(!mm.classList.contains('open'), true); });
+    mmClose.addEventListener('click', function(){ setMenu(false, true); });
+    mm.addEventListener('click', function(e){ if(e.target.closest('a')) setMenu(false, false); });
+    document.addEventListener('keydown', function(e){
+      if(!mm.classList.contains('open')) return;
+      if(e.key === 'Escape'){ e.preventDefault(); setMenu(false, true); return; }
+      if(e.key === 'Tab'){                 // Fokus-Falle
+        var f = focusables();
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && (document.activeElement === first || !mm.contains(document.activeElement))){
+          e.preventDefault(); last.focus();
+        } else if(!e.shiftKey && (document.activeElement === last || !mm.contains(document.activeElement))){
+          e.preventDefault(); first.focus();
+        }
+      }
+    });
+    /* Wechsel auf Desktop-Breite bei offenem Menü: sauber schließen */
+    window.addEventListener('resize', function(){
+      if(mm.classList.contains('open') && burger.offsetParent === null) setMenu(false, false);
+    });
 
     /* ---------- Footer ---------- */
     var footer = document.createElement('footer');
@@ -87,7 +140,7 @@
         '<div class="f-top">' +
           '<div class="f-brand">' +
             '<div class="brand">' +
-              '<span class="brand-mark"><img src="assets/bilder/schulkueche-logo.png" alt=""></span>' +
+              '<span class="brand-mark"><img src="assets/bilder/schulkueche-logo.png" width="455" height="529" alt="" loading="lazy"></span>' +
               '<span class="brand-name"><b>Schulküche Markersdorf</b><span style="color:var(--apple-lt)">Frisch Regional</span></span>' +
             '</div>' +
             '<p>Frisch gekochtes Mittagessen für Schulen und Kindergärten in und um Markersdorf — jeden Tag mit Liebe zubereitet.</p>' +
@@ -110,7 +163,7 @@
         '</div>' +
         '<div class="f-bot">' +
           '<span>© '+new Date().getFullYear()+' Schulküche Markersdorf · Katrin Lange</span>' +
-          '<span class="f-legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>' +
+          '<span class="f-legal"><a href="impressum.html"'+(active==='impressum'?' aria-current="page"':'')+'>Impressum</a><a href="datenschutz.html"'+(active==='datenschutz'?' aria-current="page"':'')+'>Datenschutz</a></span>' +
         '</div>' +
       '</div>';
     b.appendChild(footer);
