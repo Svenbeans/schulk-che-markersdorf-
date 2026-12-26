@@ -40,35 +40,23 @@
 
     <!-- Monats-Speiseplaene · Original-Aushang.
          Neuer Plan: neuen week-block mit data-monat OBEN dazu, alten drinlassen.
+         Der Plan bleibt ein Bild (keine Textfassung). Im Block den Knopf „Speiseplan
+         herunterladen“ mitziehen: href = dasselbe Bild, download = Dateiname mit Monat.
          Abgelaufene Monate blendet assets/speiseplan-monate.js am 1. automatisch aus. -->
     <div data-speiseplan-modus="alle">
     <div class="week-block reveal" data-monat="2026-12">
       <div class="week-label">
         <b>Speiseplan Dezember 2026</b><span class="line"></span><span class="chip">1:1 Original-Aushang</span>
       </div>
+      <div class="no-print" style="margin-bottom:18px;display:flex;justify-content:center">
+        <a class="btn btn-primary btn-lg" href="assets/bilder/speiseplan-dezember-2026.png" download="Speiseplan-Dezember-2026.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          Speiseplan herunterladen
+        </a>
+      </div>
       <div class="photo reveal" style="border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line)">
         <img src="assets/bilder/speiseplan-dezember-2026.png" width="2526" height="1786" alt="Speiseplan Dezember 2026 der Schulküche Markersdorf mit allen 3 Wochen und allen Gerichten" loading="lazy" style="width:100%;height:auto;display:block" />
       </div>
-      <details class="plan-text">
-        <summary>Dezember 2026 als Text lesen</summary>
-        <p>Der Aushang umfasst den 7. bis 23. Dezember. Die Kennzeichnungen gelten für den jeweiligen Tag. Bei zwei Gerichten bitte in der Küche nachfragen, welches Gericht betroffen ist.</p>
-        <p>Mögliche Allergene laut Aushang · a Milch, b Spuren von Ei, c Sellerie, d Soja, e Nüsse, f Weizengluten. Die Zahl 1 steht für Konservierungsstoffe.</p>
-        <ul>
-        <li><strong>07. Dezember</strong><br>Gericht 1 · Grießbrei, Zimtzucker und Erdbeerkompott<br>Gericht 2 · Hirtenrolle, Letschogemüse und Reis<br>Angaben zum Tag · a, f</li>
-        <li><strong>08. Dezember</strong><br>Gericht 1 · Kartoffelbrei mit paniertem Blumenkohl<br>Angaben zum Tag · f, a, b</li>
-        <li><strong>09. Dezember</strong><br>Gericht 1 · Wurstnudeln und Paprika-Tomatensoße<br>Angaben zum Tag · f, 1</li>
-        <li><strong>10. Dezember</strong><br>Gericht 1 · Currygeschnetzeltes mit Duftreis<br>Angaben zum Tag · f, c</li>
-        <li><strong>11. Dezember</strong><br>Gericht 1 · Möhreneintopf<br>Gericht 2 · Erbseneintopf<br>Angaben zum Tag · f, c</li>
-        <li><strong>14. Dezember</strong><br>Gericht 1 · Buchteln und Vanillesoße<br>Gericht 2 · Kassler-Krautpfanne und Schupfis<br>Angaben zum Tag · f, a</li>
-        <li><strong>15. Dezember</strong><br>Gericht 1 · Fischstäbchen mit Kartoffeln und Spinat<br>Angaben zum Tag · f, a</li>
-        <li><strong>16. Dezember</strong><br>Gericht 1 · Kartoffelbrei dazu Gemüsedinos<br>Gericht 2 · Kartoffelbrei dazu gebratene Rinderleber<br>Angaben zum Tag · a, b</li>
-        <li><strong>17. Dezember</strong><br>Gericht 1 · Spaghetti Bolognese, na natürlich mit Käse<br>Angaben zum Tag · f, a, c</li>
-        <li><strong>18. Dezember</strong><br>Gericht 1 · Kartoffelsuppe<br>Angaben zum Tag · c</li>
-        <li><strong>21. Dezember</strong><br>Gericht 1 · Bratwurst von der Fleischerei Nitsche mit Apfel-Sauerkraut und Kartoffelbrei<br>Angaben zum Tag · a</li>
-        <li><strong>22. Dezember</strong><br>Gericht 1 · Farfalle dazu Erbsen-Lachssoße<br>Angaben zum Tag · f, a</li>
-        <li><strong>23. Dezember</strong><br>Gericht 1 · Weihnachtswunsch: Hähnchenkeule mit Rotkohl und Zapfenkroketten<br>Angaben zum Tag · f</li>
-        </ul>
-      </details>
     </div>
     </div>
 
@@ -79,7 +67,11 @@
       <div class="week-label">
         <b>Frühstück &amp; Vesper · aktueller Plan</b><span class="line"></span><span class="chip">Nur für die KiTa</span>
       </div>
-      <div style="margin-top:18px;display:flex;justify-content:center">
+      <div style="margin-top:18px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn-primary" href="https://eltern-app.xn--schulkchemarkersdorf-uec.de/kita-plan?download=1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          KiTa-Plan herunterladen
+        </a>
         <a class="btn btn-ghost" href="https://eltern-app.xn--schulkchemarkersdorf-uec.de/kita-plan" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5M6 2h9l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>
           Frühstück &amp; Vesper ansehen

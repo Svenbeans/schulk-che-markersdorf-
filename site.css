@@ -536,10 +536,3 @@ html.js-on .reveal.in{opacity:1;transform:none;animation:revealIn .8s var(--ease
   .reveal{opacity:1 !important;transform:none !important}
   .slip-table .box{border-color:#333}
 }
-
-/* Textfassung des Aushangs */
-.plan-text { margin: 1.5rem auto; max-width: 46rem; }
-.plan-text summary { cursor:pointer; padding: 1rem; font-weight:700; color:var(--forest); }
-.plan-text p,.plan-text li { padding:.75rem 1rem; line-height:1.55; }
-.plan-text li { border-top:1px solid var(--line); }
-.plan-text ul { list-style:none; padding:0; }
