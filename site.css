@@ -443,6 +443,17 @@ html.js-on .reveal.in{opacity:1;transform:none;animation:revealIn .8s var(--ease
   .site-footer .f-brand{grid-column:span 2}
   .site-footer .f-bot{flex-direction:column;align-items:flex-start;gap:12px}
 }
+/* Schmale Handys: Logo etwas kleiner, damit der Menü-Knopf ganz in die Leiste passt */
+@media(max-width:400px){
+  .site-header .wrap{gap:8px}
+  .site-header .brand{gap:8px}
+  .site-header .brand-mark,.site-header .brand-mark img{width:36px;height:36px}
+  .site-header .brand-name b{font-size:16.5px}
+}
+@media(max-width:350px){
+  .site-header .brand-name b{font-size:13.5px}
+  .site-header .brand-name span{font-size:10px;letter-spacing:1px}
+}
 
 /* ============================================================
    Chatbot (Button rechts unten + Panel)
