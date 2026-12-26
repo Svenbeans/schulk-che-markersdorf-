@@ -1,38 +1,38 @@
-/*
- * Speiseplan-Monate: blendet abgelaufene Monatspläne automatisch aus.
- *
- * Jeder Plan-Block trägt data-monat="JJJJ-MM".
- *  - Speiseplan-Seite (data-speiseplan-modus="alle"): alle Pläne ab dem
- *    laufenden Monat bleiben sichtbar (laufender + bereits gelieferter nächster).
- *  - Startseite (data-speiseplan-modus="aktuell"): nur der Plan des laufenden
- *    Monats (bzw. der neueste schon begonnene).
- * Sicherheitsnetz: Ist kein Plan mehr aktuell, bleibt der neueste sichtbar,
- * damit die Seite nie leer ist. Ohne JavaScript sind einfach alle sichtbar.
- */
+/* Monatswechsel nach Berliner Zeit, auch bei geöffnetem Tab. */
 (function () {
-  var jetzt = new Date();
-  var heute = jetzt.getFullYear() + "-" + String(jetzt.getMonth() + 1).padStart(2, "0");
-
-  document.querySelectorAll("[data-speiseplan-modus]").forEach(function (bereich) {
-    var modus = bereich.getAttribute("data-speiseplan-modus");
-    var bloecke = Array.prototype.slice.call(bereich.querySelectorAll("[data-monat]"));
-    if (!bloecke.length) return;
-
-    var monate = bloecke.map(function (b) { return b.getAttribute("data-monat"); });
-    var sortiert = monate.slice().sort();
-    var neuester = sortiert[sortiert.length - 1];
-    var begonnen = sortiert.filter(function (m) { return m <= heute; });
-    var aktuell = begonnen.length ? begonnen[begonnen.length - 1] : sortiert[0];
-
-    bloecke.forEach(function (b) {
-      var m = b.getAttribute("data-monat");
-      var zeigen;
-      if (modus === "aktuell") {
-        zeigen = m === aktuell;
-      } else {
-        zeigen = m >= heute || (neuester < heute && m === neuester);
+  var format = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Berlin",year:"numeric",month:"2-digit"});
+  var letzterMonat;
+  function aktualisieren() {
+    var heute = format.format(new Date());
+    if (heute === letzterMonat) return;
+    letzterMonat = heute;
+    document.querySelectorAll("[data-speiseplan-modus]").forEach(function (bereich) {
+      var alle = bereich.dataset.speiseplanModus === "alle";
+      var plaene = Array.from(bereich.querySelectorAll("[data-monat]"));
+      var aktuell = plaene.some(function (p) { return p.dataset.monat === heute; });
+      var archiv = plaene.map(function(p){ return p.dataset.monat; }).filter(function(m){return m < heute;}).sort().pop();
+      bereich.querySelectorAll(".plan-status").forEach(function(el){ el.remove(); });
+      if (!aktuell) {
+        var info = document.createElement("p");
+        info.className = "plan-status";
+        info.textContent = "Der Speiseplan für diesen Monat ist noch nicht verfügbar.";
+        bereich.prepend(info);
       }
-      if (!zeigen) b.style.display = "none";
+      plaene.forEach(function (p) {
+        var m = p.dataset.monat;
+        var alt = !aktuell && alle && m === archiv;
+        p.style.display = m === heute || (alle && m > heute) || alt ? "" : "none";
+        if (alt) {
+          var label = document.createElement("strong");
+          label.className = "plan-status";
+          label.textContent = "Archiv · ";
+          p.prepend(label);
+        }
+      });
     });
-  });
+  }
+  aktualisieren();
+  window.addEventListener("pageshow", aktualisieren);
+  document.addEventListener("visibilitychange", aktualisieren);
+  setInterval(aktualisieren, 60000);
 })();

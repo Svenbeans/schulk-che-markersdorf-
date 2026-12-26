@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://schulküchemarkersdorf.de/sitemap.xml
+Sitemap: https://xn--schulkchemarkersdorf-uec.de/sitemap.xml

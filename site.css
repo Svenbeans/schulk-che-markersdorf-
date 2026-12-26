@@ -7,10 +7,10 @@
 /* ---------- Design-Tokens (identisch zur Eltern-App) ---------- */
 :root{
   --forest:#3C4E32; --forest-dk:#2C3A24; --forest-700:#34432B;
-  --apple:#7FB84A; --apple-dk:#5E9233; --apple-lt:#9ECF6B;
+  --apple:#7FB84A; --apple-dk:#437324; --apple-lt:#9ECF6B;
   --beige:#F5F1EB; --beige-dk:#ECE6DA; --cream:#FBF8F1;
   --card:#FFFFFF; --sage:#EAF0E0; --sage-2:#F0F4E8;
-  --ink:#2A3320; --muted:#6E7363; --muted-lt:#9AA08D;
+  --ink:#2A3320; --muted:#5C6252; --muted-lt:#626852;
   --line:#E7E2D6; --line-2:#EFEBE0;
   --red:#C0492F; --red-bg:#F8E9E4;
   --blue:#3F6FA3; --blue-bg:#E7EEF5;
@@ -536,3 +536,10 @@ html.js-on .reveal.in{opacity:1;transform:none;animation:revealIn .8s var(--ease
   .reveal{opacity:1 !important;transform:none !important}
   .slip-table .box{border-color:#333}
 }
+
+/* Textfassung des Aushangs */
+.plan-text { margin: 1.5rem auto; max-width: 46rem; }
+.plan-text summary { cursor:pointer; padding: 1rem; font-weight:700; color:var(--forest); }
+.plan-text p,.plan-text li { padding:.75rem 1rem; line-height:1.55; }
+.plan-text li { border-top:1px solid var(--line); }
+.plan-text ul { list-style:none; padding:0; }

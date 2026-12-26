@@ -24,7 +24,7 @@
       historyKey: 'sk-chat-history-v1',
       // S9/Q4: Version des Zustimmungstexts -- bei inhaltlicher Änderung erhöhen, damit
       // alte Zustimmungen nicht stillschweigend weitergelten.
-      consentVersion: '2026-09-26',
+      consentVersion: '2026-12-21',
       // S9/Q4: Zustimmung gilt 6 Monate.
       consentValidityMs: 1000 * 60 * 60 * 24 * 30 * 6,
       whatsappUrl: 'https://wa.me/4935829139993',
@@ -262,6 +262,9 @@
   let sending = false;
   let started = false;
   let activeConsent = null;
+  let generation = 0;
+  let controller = null;
+  win.inert = true;
 
   // -- Eingabe sperren/entsperren (S9: bis zur Zustimmung inert) ----------------
   function lockChatInput() {
@@ -337,8 +340,7 @@
   }
 
   // -- Backend-Calls -----------------------------------------------------------
-  async function fetchJson(path, payload) {
-    const controller = new AbortController();
+  async function fetchJson(path, payload, controller) {
     // Q6: Client-Timeout -- hängt der Request, bricht er nach CLIENT_TIMEOUT_MS ab.
     const timeout = setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
     try {
@@ -359,7 +361,8 @@
   async function sendUserMessage(text) {
     text = (text || '').trim();
     if (!text || sending) return;
-    if (!consentIsValid(activeConsent)) {
+    if (!consentIsValid(activeConsent) || JSON.stringify(loadConsent()) !== JSON.stringify(activeConsent)) {
+      invalidateChat();
       showConsentIfNeeded();
       return;
     }
@@ -370,6 +373,8 @@
 
     pushMessage('user', text);
     const typing = showTyping();
+    const requestGeneration = generation;
+    controller = new AbortController();
 
     try {
       const { ok, data } = await fetchJson('/api/chat', {
@@ -381,8 +386,9 @@
           version: activeConsent.version,
           ts: activeConsent.ts,
         },
-      });
+      }, controller);
       typing.remove();
+      if (requestGeneration !== generation || JSON.stringify(loadConsent()) !== JSON.stringify(activeConsent)) return;
 
       if (!ok) {
         if (data.error === 'consent_required') {
@@ -399,15 +405,18 @@
       if (data.reply) pushMessage('bot', data.reply);
     } catch (err) {
       typing.remove();
+      if (requestGeneration !== generation || JSON.stringify(loadConsent()) !== JSON.stringify(activeConsent)) return;
       if (err && err.name === 'AbortError') {
         pushMessage('bot', 'Das hat zu lange gedauert – bitte nochmal versuchen.');
       } else {
         pushMessage('bot', 'Ich erreiche unseren Server gerade nicht. Magst du es gleich nochmal probieren?');
       }
     } finally {
-      sending = false;
-      sendBtn.disabled = false;
-      input.focus();
+      if (requestGeneration === generation) {
+        sending = false;
+        controller = null;
+        if (consentIsValid(activeConsent)) { sendBtn.disabled = false; if (!win.inert) input.focus(); }
+      }
     }
   }
 
@@ -436,7 +445,9 @@
       return false;
     }
 
+    clearChatState();
     lockChatInput();
+    if (win.querySelector('.sk-consent')) return true;
     let logCheckbox;
 
     const overlay = el(
@@ -447,7 +458,7 @@
         el(
           'p',
           {},
-          'Unser Chatbot wird von einer KI (Claude von Anthropic) beantwortet. Deine Nachricht wird dafür an Anthropic in die USA geschickt. Wir speichern deinen Chatverlauf nur in deinem Browser (sessionStorage), nicht bei uns. Mehr dazu in der ',
+          'Unser Chatbot wird von einer KI (Claude von Anthropic) beantwortet. Deine Nachricht wird dafür an Anthropic in die USA geschickt. Für jede Antwort werden deine Nachricht, der bisherige Verlauf und eine Sitzungskennung an unseren Chatdienst übertragen. Der Verlauf bleibt zusätzlich in diesem Tab gespeichert. Nur mit dem freiwilligen Häkchen erlaubst du zusätzlich die Protokollierung. Mehr dazu in der ',
           el('a', { href: CONFIG.datenschutzUrl, target: '_blank', rel: 'noopener' }, 'Datenschutzerklärung'),
           '.'
         ),
@@ -503,7 +514,7 @@
     win.appendChild(overlay);
 
     // Fokus im Dialog halten (einfacher Tab-Trap zwischen Checkbox und den beiden Buttons).
-    const focusables = overlay.querySelectorAll('input, button');
+    const focusables = overlay.querySelectorAll('a[href], input, button');
     if (focusables.length) focusables[0].focus();
     overlay.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab' || focusables.length === 0) return;
@@ -522,10 +533,28 @@
   }
 
   // -- Widerruf ------------------------------------------------------------------
-  function revokeConsent() {
-    clearConsent();
+  function invalidateChat() {
+    generation++;
+    if (controller) controller.abort();
+    controller = null;
+    sending = false;
     activeConsent = null;
     clearChatState();
+    chipsBar.innerHTML = '';
+    input.value = '';
+    lockChatInput();
+  }
+  window.addEventListener('storage', (event) => {
+    if (event.storageArea === localStorage && (event.key === CONFIG.consentKey || event.key === null)) {
+      invalidateChat();
+      const overlay = win.querySelector('.sk-consent');
+      if (overlay) overlay.remove();
+      if (!win.inert && !showConsentIfNeeded()) startConversation();
+    }
+  });
+  function revokeConsent() {
+    clearConsent();
+    invalidateChat();
     closeChat();
     pushSystem('Deine Einwilligung wurde widerrufen, der Chatverlauf ist gelöscht.');
     lockChatInput();
@@ -533,6 +562,7 @@
 
   // -- Open / Close ------------------------------------------------------------
   function openChat() {
+    win.inert = false;
     win.classList.add('sk-offen');
     fab.setAttribute('aria-expanded', 'true');
     const consentShown = showConsentIfNeeded();
@@ -542,6 +572,9 @@
     }, 320);
   }
   function closeChat() {
+    const overlay = win.querySelector('.sk-consent');
+    if (overlay) overlay.remove();
+    win.inert = true;
     win.classList.remove('sk-offen');
     fab.setAttribute('aria-expanded', 'false');
     fab.focus();

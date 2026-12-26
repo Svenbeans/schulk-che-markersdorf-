@@ -477,3 +477,7 @@
     transition: none !important;
   }
 }
+
+/* Sichtbarer Fokus und Mobilmenü */
+.sk-chat-root :focus-visible { outline: 3px solid #263d20; outline-offset: 2px; }
+body:has(.mobile-menu.open) .sk-chat-root { visibility: hidden; }
