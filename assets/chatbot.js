@@ -30,7 +30,7 @@
       whatsappUrl: 'https://wa.me/4935829139993',
       contactEmail: 'schulkuechemarkersdorf@web.de',
       greeting:
-        'Hallo! Ich bin die digitale Helferin der Schulküche. Frag mich gern nach dem Speiseplan, den Zeiten oder wie das mit dem Ab- und Anmelden läuft.',
+        'Hallo! Ich bin die digitale Helferin der Schulküche. Fragen Sie mich gern nach dem Speiseplan, den Zeiten oder wie das mit dem Ab- und Anmelden läuft.',
       quickReplies: [
         { label: 'Speiseplan', text: 'Was gibt es diese Woche zu essen?' },
         { label: 'Zeiten', text: 'Wann gibt es bei euch Mittagessen?' },
@@ -186,8 +186,8 @@
   const input = el('textarea', {
     class: 'sk-chat-input',
     rows: '1',
-    placeholder: 'Schreib uns… (bitte keine Namen oder Gesundheitsdaten eingeben)',
-    'aria-label': 'Deine Nachricht (bitte keine Namen oder Gesundheitsdaten eingeben)',
+    placeholder: 'Schreiben Sie uns… (bitte keine Namen oder Gesundheitsdaten eingeben)',
+    'aria-label': 'Ihre Nachricht (bitte keine Namen oder Gesundheitsdaten eingeben)',
     maxlength: '2000',
   });
 
@@ -398,7 +398,7 @@
           showConsentIfNeeded();
           return;
         }
-        pushMessage('bot', data.message || 'Uff, da ist was schiefgegangen — versuch es bitte nochmal oder ruf uns kurz an.');
+        pushMessage('bot', data.message || 'Uff, da ist was schiefgegangen — versuchen Sie es bitte nochmal oder rufen Sie uns kurz an.');
         return;
       }
 
@@ -409,7 +409,7 @@
       if (err && err.name === 'AbortError') {
         pushMessage('bot', 'Das hat zu lange gedauert – bitte nochmal versuchen.');
       } else {
-        pushMessage('bot', 'Ich erreiche unseren Server gerade nicht. Magst du es gleich nochmal probieren?');
+        pushMessage('bot', 'Ich erreiche unseren Server gerade nicht. Möchten Sie es gleich nochmal probieren?');
       }
     } finally {
       if (requestGeneration === generation) {
@@ -425,7 +425,7 @@
     return el(
       'div',
       { class: 'sk-kontaktwege' },
-      el('p', {}, 'Kein Problem — dann erreichst du uns direkt:'),
+      el('p', {}, 'Kein Problem — dann erreichen Sie uns direkt:'),
       el(
         'ul',
         {},
@@ -458,14 +458,14 @@
         el(
           'p',
           {},
-          'Unser Chatbot wird von einer KI (Claude von Anthropic) beantwortet. Deine Nachricht wird dafür an Anthropic in die USA geschickt. Für jede Antwort werden deine Nachricht, der bisherige Verlauf und eine Sitzungskennung an unseren Chatdienst übertragen. Der Verlauf bleibt zusätzlich in diesem Tab gespeichert. Nur mit dem freiwilligen Häkchen erlaubst du zusätzlich die Protokollierung. Mehr dazu in der ',
+          'Unser Chatbot wird von einer KI (Claude von Anthropic) beantwortet. Ihre Nachricht wird dafür an Anthropic in die USA geschickt. Für jede Antwort werden Ihre Nachricht, der bisherige Verlauf und eine Sitzungskennung an unseren Chatdienst übertragen. Der Verlauf bleibt zusätzlich in diesem Tab gespeichert. Nur mit dem freiwilligen Häkchen erlauben Sie zusätzlich die Protokollierung. Mehr dazu in der ',
           el('a', { href: CONFIG.datenschutzUrl, target: '_blank', rel: 'noopener' }, 'Datenschutzerklärung'),
           '.'
         ),
         el(
           'p',
           { class: 'sk-consent-hinweis' },
-          'Bitte gib im Chat keine Namen (auch nicht die deines Kindes) oder Gesundheitsdaten ein.'
+          'Bitte geben Sie im Chat keine Namen (auch nicht die Ihres Kindes) oder Gesundheitsdaten ein.'
         ),
         el(
           'label',
@@ -500,7 +500,7 @@
                 overlay.remove();
                 body.innerHTML = '';
                 chipsBar.innerHTML = '';
-                pushSystem('Du hast dem Chat nicht zugestimmt. Der Chat bleibt geschlossen.');
+                pushSystem('Sie haben dem Chat nicht zugestimmt. Der Chat bleibt geschlossen.');
                 body.appendChild(renderKontaktwege());
                 lockChatInput();
               },
@@ -556,7 +556,7 @@
     clearConsent();
     invalidateChat();
     closeChat();
-    pushSystem('Deine Einwilligung wurde widerrufen, der Chatverlauf ist gelöscht.');
+    pushSystem('Ihre Einwilligung wurde widerrufen, der Chatverlauf ist gelöscht.');
     lockChatInput();
   }
 

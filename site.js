@@ -236,12 +236,12 @@
     panel.innerHTML =
       '<div class="chat-head">' +
         '<span class="ch-ava">'+svg('spark')+'</span>' +
-        '<span><b>Küchen-Chat</b><span><span class="ch-dot"></span>Wir helfen dir weiter</span></span>' +
+        '<span><b>Küchen-Chat</b><span><span class="ch-dot"></span>Wir helfen Ihnen weiter</span></span>' +
       '</div>' +
       '<div class="chat-body"></div>' +
       '<div class="chat-quick"></div>' +
       '<form class="chat-input-row">' +
-        '<input class="chat-input" type="text" placeholder="Schreib uns eine Nachricht …" aria-label="Nachricht" />' +
+        '<input class="chat-input" type="text" placeholder="Schreiben Sie uns eine Nachricht …" aria-label="Nachricht" />' +
         '<button class="chat-send" type="submit" aria-label="Senden">'+svg('send')+'</button>' +
       '</form>';
 
@@ -265,18 +265,18 @@
     function reply(q){
       var t = (q || '').toLowerCase();
       if(/speise|essen|men[uü]|teller|woche/.test(t))
-        return 'Unseren aktuellen Speiseplan findest du <a href="speisekarte.html">hier</a> — jeden Tag zwei Gerichte zur Wahl, eines davon vegetarisch.';
+        return 'Unseren aktuellen Speiseplan finden Sie <a href="speisekarte.html">hier</a> — jeden Tag zwei Gerichte zur Wahl, eines davon vegetarisch.';
       if(/cater|buffet|feier|fest|party|platte/.test(t))
-        return 'Ja, wir machen Catering! Buffets, belegte Platten, Fingerfood &amp; Desserts für jeden Anlass. Schreib uns übers <a href="kontakt.html">Kontaktformular</a>, dann melden wir uns mit einem Angebot.';
+        return 'Ja, wir machen Catering! Buffets, belegte Platten, Fingerfood &amp; Desserts für jeden Anlass. Schreiben Sie uns übers <a href="kontakt.html">Kontaktformular</a>, dann melden wir uns mit einem Angebot.';
       if(/preis|kost|teuer|euro|geld/.test(t))
         return 'Pro Mittagessen: Kinderkrippe 3,00&nbsp;€, Kindergarten 3,30&nbsp;€, Schule 4,20&nbsp;€, Erwachsene 5,80&nbsp;€. Mehr dazu auf der <a href="speisekarte.html">Speiseplan-Seite</a>.';
       if(/anmeld|abmeld|krank|app/.test(t))
-        return 'An- und Abmeldungen erledigst du in der <a href="'+APP_URL+'">Eltern-App</a> — bis 7:00 Uhr am selben Tag.';
+        return 'An- und Abmeldungen erledigen Sie in der <a href="'+APP_URL+'">Eltern-App</a> — bis 7:00 Uhr am selben Tag.';
       if(/allerg|unvertr|vegan|vegetar/.test(t))
-        return 'Allergien und Unverträglichkeiten hinterlegst du einmal in der Eltern-App, wir berücksichtigen sie bei jeder Bestellung. Es gibt täglich auch eine vegetarische Wahl.';
+        return 'Allergien und Unverträglichkeiten hinterlegen Sie einmal in der Eltern-App, wir berücksichtigen sie bei jeder Bestellung. Es gibt täglich auch eine vegetarische Wahl.';
       if(/kontakt|telefon|anruf|erreich|mail|adresse/.test(t))
-        return 'Du erreichst uns telefonisch unter 035829 139993 oder übers <a href="kontakt.html">Kontaktformular</a>. Bürozeiten: Mo–Fr, 7:00–14:00 Uhr.';
-      return 'Das schaut sich am besten ein Mensch persönlich an. Schreib uns übers <a href="kontakt.html">Kontaktformular</a> oder ruf an — wir helfen dir gern weiter.';
+        return 'Sie erreichen uns telefonisch unter 035829 139993 oder übers <a href="kontakt.html">Kontaktformular</a>. Bürozeiten: Mo–Fr, 7:00–14:00 Uhr.';
+      return 'Das schaut sich am besten ein Mensch persönlich an. Schreiben Sie uns übers <a href="kontakt.html">Kontaktformular</a> oder rufen Sie an — wir helfen Ihnen gern weiter.';
     }
 
     function send(q){
@@ -309,7 +309,7 @@
       if(o){
         if(!started){
           started = true;
-          add('Hallo! Ich helfe dir rund um Essen, Preise, Anmeldung und Catering. Was möchtest du wissen?', 'bot');
+          add('Hallo! Ich helfe Ihnen rund um Essen, Preise, Anmeldung und Catering. Was möchten Sie wissen?', 'bot');
         }
         setTimeout(function(){ input.focus(); }, 220);
       }
